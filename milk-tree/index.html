@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Древо молока</title>
+<meta name="description" content="Трёхмерное родословное древо молочных продуктов: что из чего получается.">
+<meta property="og:title" content="Древо молока">
+<meta property="og:description" content="Трёхмерное родословное древо молочных продуктов.">
+<meta property="og:image" content="https://zrbalex-lgtm.github.io/home_projects/milk-tree/assets/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥛</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Трёхмерное дерево молочных продуктов"></canvas>
+<div id="labels"></div>
+<header>
+  <h1>Древо молока</h1>
+  <p id="hint">Крутите дерево, приближайте колесом, нажимайте на продукты</p>
+</header>
+<nav id="families" aria-label="Ветви"></nav>
+<button id="reset" type="button" hidden>Вернуть вид</button>
+<aside id="card" hidden aria-live="polite">
+  <button id="close" type="button" aria-label="Закрыть">×</button>
+  <h2></h2>
+  <p class="sub"></p>
+  <p class="info"></p>
+  <div class="rel" id="from"><span>Из чего</span><div></div></div>
+  <div class="rel" id="to"><span>Что дальше</span><div></div></div>
+</aside>
+<div id="load"><span>Дерево растёт…</span></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "milk-tree",
+  "private": true,
+  "scripts": {
+    "model": "python3 tools/build.py && gltf-transform optimize assets/raw.glb assets/tree.glb --compress meshopt --simplify false --flatten false --join false --instance false --palette false --texture-compress false",
+    "build": "esbuild src/main.js --bundle --minify --format=esm --outfile=app.js"
+  },
+  "dependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
