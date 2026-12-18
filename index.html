@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашние проекты · оглавление</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+<style>
+  :root {
+    --bg: #0f1115; --panel: #181b22; --panel2: #1f232c; --line: #2a2f3a;
+    --text: #e8eaef; --muted: #8b93a3; --accent: #7cc4ff; --accent2: #b8f28c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header { max-width: 1100px; margin: 0 auto; padding: 32px 20px 8px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  #q {
+    width: 100%; padding: 11px 14px; border-radius: 10px; font-size: 16px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--text); outline: none;
+  }
+  #q:focus { border-color: var(--accent); }
+  main { max-width: 1100px; margin: 0 auto; padding: 8px 20px 48px; }
+  section h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--muted); margin: 28px 0 10px; font-weight: 600;
+  }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .card:hover { border-color: #3a4150; }
+  .title { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; }
+  .title a { color: var(--text); text-decoration: none; }
+  .title a:hover { color: var(--accent); }
+  .emoji { font-size: 20px; }
+  .desc { color: var(--muted); font-size: 14px; flex: 1; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .links a {
+    font-size: 13px; padding: 4px 10px; border-radius: 999px; text-decoration: none;
+    background: var(--panel2); color: var(--accent); border: 1px solid var(--line);
+  }
+  .links a.code { color: var(--muted); }
+  .links a:hover { border-color: var(--accent); }
+  details { margin-top: 4px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  details .links { margin-top: 8px; }
+  .hidden { display: none !important; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 0 20px 32px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏠 Домашние проекты</h1>
+  <p class="sub">Все страницы с GitHub в одном месте. <a style="color:var(--accent)" href="https://github.com/zrbalex-lgtm?tab=repositories">Все репозитории →</a></p>
+  <input id="q" type="search" placeholder="Поиск: шахматы, игра, Supabase…" autocomplete="off">
+</header>
+
+<main id="list"></main>
+
+<footer>Оглавление живёт в репозитории <a style="color:var(--muted)" href="https://github.com/zrbalex-lgtm/home_projects">home_projects</a>. Новый проект — добавить запись в массив PROJECTS в index.html.</footer>
+
+<script>
+  // Base URLs for GitHub Pages and repositories
+  const PAGES = "https://zrbalex-lgtm.github.io/";
+  const GH = "https://github.com/zrbalex-lgtm/";
+
+  // Each project: section, emoji, title, description, main page path, repo, extra links
+  const PROJECTS = [
+    // Family tools
+    { s: "Для семьи", e: "📚", t: "Family Reader", d: "Семейная читалка FB2 и песенник DOCX, синхронизация позиции между телефоном и iPad.", url: "family-reader/", repo: "family-reader" },
+    { s: "Для семьи", e: "🇩🇪", t: "Deutsch · Karten", d: "Флеш-карточки с немецкими словами, прогресс по коробкам Лейтнера (Supabase).", url: "language/", repo: "language" },
+    { s: "Для семьи", e: "⚔️", t: "Hunter — учебная RPG", d: "Семейная учебная RPG для Миши и Дани в стиле Solo Leveling: навыки, XP, ранги.", url: "rpg/", repo: "rpg",
+      extra: [["Админка", "rpg/admin/"]] },
+    { s: "Для семьи", e: "⏱️", t: "Экранное время", d: "Родительский контроль: админ-панель для компьютеров детей, Telegram-бот, tray-приложение.", url: "parent_control/admin/", repo: "parent_control" },
+    { s: "Для семьи", e: "📖", t: "Терлипупкин", d: "Настройка истории и промт для голосового рассказчика; вкладка «Игра» — стол для ролевой игры.", url: "terlipupkin/", repo: "terlipupkin" },
+    { s: "Для семьи", e: "🍲", t: "Family Recipes Bot", d: "Telegram-бот семейных рецептов (Supabase). Страницы нет — только бот.", repo: "family-recipes-bot",
+      extra: [["Открыть в Telegram", "https://t.me/Recipes_zrb_bot"]] },
+
+    // Presentations and learning
+    { s: "Презентации и наука", e: "🔢", t: "Число Грэма на пальцах", d: "Домашний доклад для детей: от одной точки до g₆₄, по мотивам waitbutwhy.", url: "graham/", repo: "graham" },
+    { s: "Презентации и наука", e: "🌊", t: "Двухщелевой опыт", d: "Презентация про двухщелевой опыт и квантовый ластик (reveal.js + canvas).", url: "double-slit/", repo: "double-slit" },
+    { s: "Презентации и наука", e: "🥛", t: "Древо молока", d: "Трёхмерное генеалогическое древо молочных продуктов — вращается мышкой.", url: "home_projects/milk-tree/", repo: "home_projects" },
+    { s: "Презентации и наука", e: "♟️", t: "Дерево дебютов", d: "Изучение шахматных дебютов на данных Lichess: частые ходы, статистика, оценка движка.", url: "chess/", repo: "chess" },
+
+    // Games
+    { s: "Игры", e: "🔫", t: "Arena 3D", d: "Шутер в духе Quake прямо в браузере.", url: "quake/", repo: "quake",
+      extra: [["Мобильная версия", "quake/mobile/"]] },
+    { s: "Игры", e: "✨", t: "Aura RNG", d: "Крутилка аур в стиле Sol's RNG, сделана под телефон.", url: "rng-game/", repo: "rng-game" },
+    { s: "Игры", e: "🪱", t: "Wiggle Wars", d: "Пошаговая артиллерия в стиле Worms, мультиплеер по WebRTC, работает на iPhone.", url: "worms/", repo: "worms" },
+    { s: "Игры", e: "⚪", t: "Шарик", d: "Игра с наклоном в стиле Ballance для iPad.", url: "ball-game/", repo: "ball-game" },
+    { s: "Игры", e: "🛷", t: "Slope Run", d: "Бесконечный раннер в стиле Slope.", url: "slope-game/", repo: "slope-game" },
+
+    // Animations
+    { s: "Анимации", e: "🎬", t: "BLOCK CLASH", d: "Блочный экшен-мультфильм в стиле Black Plasma (главная страница репо animation).", url: "animation/", repo: "animation",
+      extra: [
+        ["Monolith", "animation/monolith/"], ["Monolith II", "animation/monolith2/"], ["Monolith III", "animation/monolith3/"],
+        ["Monolith IV", "animation/monolith4/"], ["Monolith V", "animation/monolith5/"], ["Monolith — The Duel", "animation/monolithduel/"]
+      ],
+      more: [
+        ["Spacewar final", "animation/spacewarfinal/"],
+        ...[1,2,3,4,5,6,7,8].map(n => ["Spacewar " + n, "animation/spacewar" + n + "/"]),
+        ["Spacewar 8 fix", "animation/spacewar8fix/"],
+        ["Firepower", "animation/firepower1/"], ["Firepower II", "animation/firepower2/"], ["Firepower II fast", "animation/firepower2fix/"],
+        ...Array.from({ length: 20 }, (_, i) => ["Gametest " + (i + 1), "animation/gametest" + (i + 1) + "/"])
+      ] },
+
+    // Quests
+    { s: "Квесты и разное", e: "🎁", t: "D-Day — квест на день рождения", d: "Страницы квеста-поиска подарка («Штаб»), плюс чёрная дыра и фракталы.", url: "d-day/", repo: "d-day",
+      more: [
+        ["Штаб: файл 01", "d-day/x7k2/"], ["Штаб: связь", "d-day/b4n9/"], ["Штаб: перехват", "d-day/m3r8/"], ["Штаб: сейф", "d-day/s9v1/"],
+        ["Gargantua (чёрная дыра)", "d-day/blackhole/"], ["Fractal Odyssey", "d-day/fractal/"],
+        ["Hunter (старая версия)", "d-day/hunter/"]
+      ] }
+  ];
+
+  const abs = u => /^https?:/.test(u) ? u : PAGES + u;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const chips = arr => arr.map(([label, u]) => `<a href="${esc(abs(u))}">${esc(label)}</a>`).join("");
+
+  function render() {
+    const list = document.getElementById("list");
+    const sections = [...new Set(PROJECTS.map(p => p.s))];
+    list.innerHTML = sections.map(sec => `
+      <section data-sec>
+        <h2>${esc(sec)}</h2>
+        <div class="grid">
+          ${PROJECTS.filter(p => p.s === sec).map(p => {
+            const main = p.url ? abs(p.url) : (p.extra ? abs(p.extra[0][1]) : GH + p.repo);
+            const search = [p.t, p.d, p.repo, ...(p.extra || []).map(x => x[0]), ...(p.more || []).map(x => x[0])].join(" ").toLowerCase();
+            return `
+            <div class="card" data-search="${esc(search)}">
+              <div class="title"><span class="emoji">${p.e}</span><a href="${esc(main)}">${esc(p.t)}</a></div>
+              <div class="desc">${esc(p.d)}</div>
+              <div class="links">
+                ${p.url ? `<a href="${esc(abs(p.url))}">Открыть</a>` : ""}
+                ${chips(p.extra || [])}
+                <a class="code" href="${GH + p.repo}">Код</a>
+              </div>
+              ${p.more ? `<details><summary>Ещё ${p.more.length} страниц</summary><div class="links">${chips(p.more)}</div></details>` : ""}
+            </div>`;
+          }).join("")}
+        </div>
+      </section>`).join("");
+  }
+
+  // Simple client-side filter by title, description and link labels
+  function filter(q) {
+    q = q.trim().toLowerCase();
+    document.querySelectorAll(".card").forEach(c => c.classList.toggle("hidden", q && !c.dataset.search.includes(q)));
+    document.querySelectorAll("[data-sec]").forEach(s => s.classList.toggle("hidden", !s.querySelector(".card:not(.hidden)")));
+  }
+
+  render();
+  document.getElementById("q").addEventListener("input", e => filter(e.target.value));
+</script>
+</body>
+</html>
